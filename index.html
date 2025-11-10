@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Me amas?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet"> <!-- Fuente romántica -->
+    <style>
+        body {
+            font-family: 'Dancing Script', cursive; /* Fuente romántica */
+            text-align: center;
+            background-color: #ffb6c1; /* Rosa pastel */
+            color: #333;
+            padding: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+        /* Corazones flotantes en el fondo */
+        .corazon {
+            position: absolute;
+            font-size: 2em;
+            color: #ff69b4;
+            animation: flotar 5s infinite ease-in-out;
+            pointer-events: none;
+        }
+        .corazon:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .corazon:nth-child(2) { top: 20%; right: 15%; animation-delay: 1s; }
+        .corazon:nth-child(3) { top: 30%; left: 20%; animation-delay: 2s; }
+        .corazon:nth-child(4) { top: 40%; right: 10%; animation-delay: 3s; }
+        .corazon:nth-child(5) { top: 50%; left: 30%; animation-delay: 4s; }
+        .corazon:nth-child(6) { top: 60%; right: 20%; animation-delay: 5s; }
+        .corazon:nth-child(7) { top: 70%; left: 15%; animation-delay: 6s; }
+        .corazon:nth-child(8) { top: 80%; right: 25%; animation-delay: 7s; }
+        .corazon:nth-child(9) { top: 15%; left: 50%; animation-delay: 8s; }
+        .corazon:nth-child(10) { top: 25%; right: 50%; animation-delay: 9s; }
+        .corazon:nth-child(11) { top: 35%; left: 60%; animation-delay: 10s; }
+        .corazon:nth-child(12) { top: 45%; right: 60%; animation-delay: 11s; }
+        .corazon:nth-child(13) { top: 55%; left: 70%; animation-delay: 12s; }
+        .corazon:nth-child(14) { top: 65%; right: 70%; animation-delay: 13s; }
+        .corazon:nth-child(15) { top: 75%; left: 80%; animation-delay: 14s; }
+        @keyframes flotar {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+        img {
+            width: 200px;
+            height: auto;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 10px;
+            border-radius: 10px;
+            position: relative;
+        }
+        h1::before { content: "❤️ "; }
+        h1::after { content: " ❤️"; }
+        button {
+            font-size: 1.5em;
+            padding: 15px 30px;
+            margin: 10px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            font-family: 'Dancing Script', cursive; /* Fuente en botones también */
+        }
+        button::before { content: "❤️ "; }
+        button::after { content: " ❤️"; }
+        #si {
+            background-color: #4CAF50;
+            color: white;
+        }
+        #si:hover {
+            background-color: #45a049;
+        }
+        #no {
+            background-color: #f44336;
+            color: white;
+        }
+        #no:hover {
+            background-color: #da190b;
+        }
+        #mensaje {
+            font-size: 1.2em;
+            margin-top: 20px;
+            display: none;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 10px;
+            border-radius: 10px;
+            font-family: 'Dancing Script', cursive; /* Fuente en mensaje también */
+        }
+        .salto {
+            animation: salto 0.5s infinite;
+        }
+        @keyframes salto {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Corazones flotantes -->
+    <div class="corazon">❤️</div>
+    <div class="corazon">❤️</div>
+    <div class="corazon">❤️</div>
+    <div class="corazon">❤️</div>
+    <div class="corazon">❤️</div>
+    <div class="corazon">❤️</div>
+    <div class="corazon">❤️</div>
+    <div class="corazon">❤️</div>
+    <div class="corazon">❤️</div>
+    <div class="corazon">❤️</div>
+    <div class="corazon">❤️</div>
+    <div class="corazon">❤️</div>
+    <div class="corazon">❤️</div>
+    <div class="corazon">❤️</div>
+    <div class="corazon">❤️</div>
+
+    <!-- Imagen arriba del título -->
+    <img src="https://i.imgur.com/G69btP7.jpg" alt="Imagen romántica">
+
+    <h1>hola juampi me amas si o no?</h1>
+    <button id="si">Sí</button>
+    <button id="no">No</button>
+    <div id="mensaje"></div>
+
+    <script>
+        let intentosNo = 0;
+        const maxIntentos = 3;
+        const btnSi = document.getElementById('si');
+        const btnNo = document.getElementById('no');
+        const mensaje = document.getElementById('mensaje');
+
+        btnNo.addEventListener('click', function() {
+            const seguro = confirm('¿Estás seguro de que quieres decir NO? Piensa bien...');
+            if (!seguro) {
+                alert('¡Sabía que no! Tienes que tocar SÍ, ¡es obligatorio! ❤️');
+                btnSi.classList.add('salto');
+                setTimeout(() => btnSi.classList.remove('salto'), 2000);
+                return;
+            }
+            intentosNo++;
+            if (intentosNo < maxIntentos) {
+                alert(`Intento ${intentosNo} de ${maxIntentos}. ¿En serio? ¡Toca SÍ, por favor! 😘`);
+                btnSi.classList.add('salto');
+                setTimeout(() => btnSi.classList.remove('salto'), 2000);
+            } else {
+                mensaje.textContent = 'Si sabía q me amabas jiji yo t amo mas ❤️';
+                mensaje.style.display = 'block';
+                btnSi.style.display = 'none';
+                btnNo.style.display = 'none';
+            }
+        });
+
+        btnSi.addEventListener('click', function() {
+            mensaje.textContent = 'si yo tambien t amo y mucho maldito loko ❤️';
+            mensaje.style.display = 'block';
+            btnSi.style.display = 'none';
+            btnNo.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
